@@ -6,6 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://yastatic.net data:;">
     <title>EnChiKo - Изучение языков</title>
     <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script src="https://unpkg.com/vue-i18n@8.27.0/dist/vue-i18n.js"></script>
 
     
     <!-- Vue.js и библиотеки -->
@@ -23,7 +24,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app">
+    <div id="app" data-app> <!-- Добавьте data-app здесь -->
         <!-- Роутер вью -->
         <router-view></router-view>
         
@@ -60,6 +61,9 @@
     
     <!-- Подключаем хранилище Vuex -->
     <script src="store.js"></script>
+    
+    <!-- Подключаем i18n -->
+    <script src="i18n.js"></script>
     
     <!-- Подключаем роутер -->
     <script src="router.js"></script>

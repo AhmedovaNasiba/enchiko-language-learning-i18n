@@ -9,7 +9,7 @@ Vue.component('language-detail', {
             <div class="mb-6">
                 <v-btn text @click="$emit('back')" class="back-btn" color="primary">
                     <v-icon left>mdi-arrow-left</v-icon>
-                    Назад к языкам
+                    {{ $t('back') }}
                 </v-btn>
             </div>
             
@@ -21,10 +21,10 @@ Vue.component('language-detail', {
                     </v-avatar>
                     <div class="language-title-container">
                         <h1 class="display-1 font-weight-bold primary--text language-title">
-                            {{ language.name }}
+                            {{ $t(language.id) }}
                         </h1>
                         <p class="subtitle-1 grey--text text--darken-1 language-description mt-2">
-                            {{ language.description }}
+                            {{ $t('languageDescription.' + language.id) }}
                         </p>
                     </div>
                 </div>
@@ -37,35 +37,35 @@ Vue.component('language-detail', {
                         <div class="stat-value display-1 font-weight-bold" :style="{ color: language.color }">
                             {{ progress || 0 }}%
                         </div>
-                        <div class="stat-label caption">Прогресс</div>
+                        <div class="stat-label caption">{{ $t('progress') }}</div>
                     </v-col>
                     
                     <v-col cols="6" sm="3" class="text-center">
                         <div class="stat-value display-1 font-weight-bold" :style="{ color: language.color }">
                             {{ language.completedLessons || 0 }}
                         </div>
-                        <div class="stat-label caption">Уроков завершено</div>
+                        <div class="stat-label caption">{{ $t('completedLessons') }}</div>
                     </v-col>
                     
                     <v-col cols="6" sm="3" class="text-center">
                         <div class="stat-value display-1 font-weight-bold" :style="{ color: language.color }">
                             {{ learnedWords || 0 }}
                         </div>
-                        <div class="stat-label caption">Слов изучено</div>
+                        <div class="stat-label caption">{{ $t('learnedWords') }}</div>
                     </v-col>
                     
                     <v-col cols="6" sm="3" class="text-center">
                         <div class="stat-value display-1 font-weight-bold" :style="{ color: language.color }">
-                            {{ language.difficulty }}
+                            {{ $t(language.difficulty?.toLowerCase()) }}
                         </div>
-                        <div class="stat-label caption">Сложность</div>
+                        <div class="stat-label caption">{{ $t('difficulty') }}</div>
                     </v-col>
                 </v-row>
                 
                 <!-- Прогресс-бар -->
                 <div class="mt-6">
                     <div class="d-flex justify-space-between mb-2">
-                        <span class="body-2">Общий прогресс</span>
+                        <span class="body-2">{{ $t('overallProgress') }}</span>
                         <span class="body-2 font-weight-bold">{{ progress || 0 }}%</span>
                     </div>
                     <v-progress-linear
@@ -81,7 +81,7 @@ Vue.component('language-detail', {
             
             <!-- Категории -->
             <div class="mb-8">
-                <h2 class="headline mb-4 section-title">Категории уроков</h2>
+                <h2 class="headline mb-4 section-title">{{ $t('categories') }}</h2>
                 
                 <v-row class="categories-grid">
                     <v-col
@@ -105,7 +105,7 @@ Vue.component('language-detail', {
                             <p class="body-2 mb-3 category-description">{{ category.description }}</p>
                             
                             <v-chip small :color="category.color" dark class="category-progress">
-                                {{ getCategoryProgress(category.id) || 0 }} уроков
+                                {{ getCategoryProgress(category.id) || 0 }} {{ $t('lessons') }}
                             </v-chip>
                         </v-card>
                     </v-col>
@@ -116,11 +116,11 @@ Vue.component('language-detail', {
             <div v-if="selectedCategory" class="mb-8">
                 <div class="d-flex justify-space-between align-center mb-6 section-header">
                     <div>
-                        <h2 class="headline mb-2 lessons-title">Уроки: {{ selectedCategory.name }}</h2>
+                        <h2 class="headline mb-2 lessons-title">{{ $t('lessons') }}: {{ selectedCategory.name }}</h2>
                         <p class="body-2 grey--text">{{ selectedCategory.description }}</p>
                     </div>
                     <v-chip :color="language.color" dark class="lessons-count">
-                        {{ lessons.length || 0 }} уроков
+                        {{ lessons.length || 0 }} {{ $t('lessons') }}
                     </v-chip>
                 </div>
                 
@@ -139,7 +139,7 @@ Vue.component('language-detail', {
                             <div class="d-flex justify-space-between align-start mb-4">
                                 <div>
                                     <v-chip small :color="lesson.completed ? 'green' : language.color" dark class="mb-3 lesson-number">
-                                        Урок {{ lesson.order || 0 }}
+                                        {{ $t('lesson') }} {{ lesson.order || 0 }}
                                     </v-chip>
                                     <h3 class="title mb-2 lesson-title">{{ lesson.title }}</h3>
                                     <p class="body-2 mb-3 lesson-description">{{ lesson.description }}</p>
@@ -158,10 +158,10 @@ Vue.component('language-detail', {
                                 <div class="lesson-meta">
                                     <v-chip x-small class="mr-2 lesson-duration">
                                         <v-icon x-small left>mdi-clock</v-icon>
-                                        {{ lesson.duration || 0 }} мин
+                                        {{ lesson.duration || 0 }} {{ $t('minutes') }}
                                     </v-chip>
                                     <v-chip x-small :class="getDifficultyClass(lesson.difficulty)" class="lesson-difficulty">
-                                        {{ lesson.difficulty || 'Начинающий' }}
+                                        {{ $t(lesson.difficulty?.toLowerCase()) || $t('beginner') }}
                                     </v-chip>
                                 </div>
                                 
@@ -171,7 +171,7 @@ Vue.component('language-detail', {
                                     @click.stop="startLesson(lesson)"
                                     class="btn-lesson lesson-btn"
                                 >
-                                    {{ lesson.completed ? 'Повторить' : 'Начать' }}
+                                    {{ lesson.completed ? $t('restartLesson') : $t('startLesson') }}
                                 </v-btn>
                             </div>
                         </v-card>
@@ -184,7 +184,7 @@ Vue.component('language-detail', {
                     type="info"
                     class="mt-4 no-lessons-alert"
                 >
-                    В этой категории пока нет уроков. Скоро добавим!
+                    {{ $t('noLessonsMessage') }}
                 </v-alert>
             </div>
             
@@ -193,10 +193,9 @@ Vue.component('language-detail', {
                 <div class="d-flex align-center">
                     <v-icon color="orange" large class="mr-4 study-tip-icon">mdi-lightbulb-on</v-icon>
                     <div>
-                        <h3 class="title orange--text mb-2">Совет по изучению</h3>
+                        <h3 class="title orange--text mb-2">{{ $t('studyTip') }}</h3>
                         <p class="body-1 mb-0 study-tip-text">
-                            Начните с категории "Основы" и проходите уроки по порядку.
-                            Рекомендуем заниматься по 15-20 минут каждый день для лучшего запоминания.
+                            {{ $t('studyTipText') }}
                         </p>
                     </div>
                 </div>

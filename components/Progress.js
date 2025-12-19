@@ -4,9 +4,9 @@ Vue.component('progress-page', {
         <v-container class="custom-container py-6 progress-container">
             <!-- Заголовок -->
             <div class="mb-6">
-                <h1 class="display-1 font-weight-bold page-title primary--text">Мой прогресс</h1>
+                <h1 class="display-1 font-weight-bold page-title primary--text">{{ $t('myProgress') }}</h1>
                 <p class="subtitle-1 grey--text text--darken-1">
-                    Отслеживайте свои успехи в изучении языков
+                    {{ $t('trackProgress') }}
                 </p>
             </div>
             
@@ -16,7 +16,7 @@ Vue.component('progress-page', {
                 <div class="progress-main-content">
                     <!-- Карточка прогресса по языкам -->
                     <v-card class="mb-6 content-card">
-                        <h2 class="headline mb-4 section-title">Прогресс по языкам</h2>
+                        <h2 class="headline mb-4 section-title">{{ $t('languageProgress') }}</h2>
                         
                         <!-- Прогресс для каждого языка -->
                         <div v-for="language in languages" :key="language.id" class="mb-6">
@@ -30,9 +30,9 @@ Vue.component('progress-page', {
                                     
                                     <!-- Название и статистика -->
                                     <div>
-                                        <h3 class="title mb-1">{{ language.name }}</h3>
+                                        <h3 class="title mb-1">{{ $t(language.id) }}</h3>
                                         <div class="caption">
-                                            {{ language.completedLessons }}/{{ language.totalLessons }} уроков завершено
+                                            {{ language.completedLessons }}/{{ language.totalLessons }} {{ $t('lessonsCompleted') }}
                                         </div>
                                     </div>
                                 </div>
@@ -42,7 +42,7 @@ Vue.component('progress-page', {
                                     <div class="title font-weight-bold" :style="{ color: language.color }">
                                         {{ getLanguageProgress(language.id) }}%
                                     </div>
-                                    <div class="caption">Прогресс</div>
+                                    <div class="caption">{{ $t('progress') }}</div>
                                 </div>
                             </div>
                             
@@ -64,7 +64,7 @@ Vue.component('progress-page', {
                     
                     <!-- Карточка общей статистики -->
                     <v-card class="content-card language-stats-card">
-                        <h2 class="headline mb-4 section-title">Статистика обучения</h2>
+                        <h2 class="headline mb-4 section-title">{{ $t('learningStatistics') }}</h2>
                         
                         <!-- Список статистики -->
                         <div class="stats-grid">
@@ -91,8 +91,8 @@ Vue.component('progress-page', {
                                                 <v-icon color="primary">mdi-timer</v-icon>
                                             </v-list-item-icon>
                                             <v-list-item-content>
-                                                <v-list-item-title>Время обучения</v-list-item-title>
-                                                <v-list-item-subtitle>{{ studyTime }} часов</v-list-item-subtitle>
+                                                <v-list-item-title>{{ $t('studyTime') }}</v-list-item-title>
+                                                <v-list-item-subtitle>{{ studyTime }} {{ $t('hours') }}</v-list-item-subtitle>
                                             </v-list-item-content>
                                         </v-list-item>
                                         
@@ -101,7 +101,7 @@ Vue.component('progress-page', {
                                                 <v-icon color="green">mdi-target</v-icon>
                                             </v-list-item-icon>
                                             <v-list-item-content>
-                                                <v-list-item-title>Точность ответов</v-list-item-title>
+                                                <v-list-item-title>{{ $t('answerAccuracy') }}</v-list-item-title>
                                                 <v-list-item-subtitle>{{ accuracy }}%</v-list-item-subtitle>
                                             </v-list-item-content>
                                         </v-list-item>
@@ -115,8 +115,8 @@ Vue.component('progress-page', {
                                                 <v-icon color="orange">mdi-trophy</v-icon>
                                             </v-list-item-icon>
                                             <v-list-item-content>
-                                                <v-list-item-title>Достижения</v-list-item-title>
-                                                <v-list-item-subtitle>{{ unlockedAchievements }}/{{ totalAchievements }} разблокировано</v-list-item-subtitle>
+                                                <v-list-item-title>{{ $t('achievements') }}</v-list-item-title>
+                                                <v-list-item-subtitle>{{ unlockedAchievements }}/{{ totalAchievements }} {{ $t('unlocked') }}</v-list-item-subtitle>
                                             </v-list-item-content>
                                         </v-list-item>
                                         
@@ -125,8 +125,8 @@ Vue.component('progress-page', {
                                                 <v-icon color="purple">mdi-trending-up</v-icon>
                                             </v-list-item-icon>
                                             <v-list-item-content>
-                                                <v-list-item-title>Рост навыков</v-list-item-title>
-                                                <v-list-item-subtitle>+{{ skillGrowth }}% за месяц</v-list-item-subtitle>
+                                                <v-list-item-title>{{ $t('skillGrowth') }}</v-list-item-title>
+                                                <v-list-item-subtitle>+{{ skillGrowth }}% {{ $t('perMonth') }}</v-list-item-subtitle>
                                             </v-list-item-content>
                                         </v-list-item>
                                     </v-list>
@@ -140,7 +140,7 @@ Vue.component('progress-page', {
                 <div class="progress-sidebar">
                     <!-- Карточка достижений -->
                     <v-card class="content-card achievement-container">
-                        <h2 class="headline mb-4 section-title">Достижения</h2>
+                        <h2 class="headline mb-4 section-title">{{ $t('achievements') }}</h2>
                         
                         <!-- Список достижений -->
                         <div v-for="achievement in achievements" :key="achievement.id" 
@@ -179,7 +179,7 @@ Vue.component('progress-page', {
                                     <div class="achievement-reward">
                                         <v-chip x-small :color="achievement.unlocked ? 'green' : 'grey'" dark>
                                             <v-icon x-small left>mdi-star</v-icon>
-                                            {{ achievement.points }} очков
+                                            {{ achievement.points }} {{ $t('points') }}
                                         </v-chip>
                                     </div>
                                 </div>
@@ -189,7 +189,7 @@ Vue.component('progress-page', {
                     
                     <!-- Карточка следующей цели -->
                     <v-card class="content-card goal-card">
-                        <h2 class="headline mb-4 section-title">Следующая цель</h2>
+                        <h2 class="headline mb-4 section-title">{{ $t('nextGoal') }}</h2>
                         
                         <!-- Текущая цель -->
                         <div class="text-center mb-4">
@@ -216,7 +216,7 @@ Vue.component('progress-page', {
                         <div class="text-center">
                             <v-chip color="primary" dark class="goal-reward-chip">
                                 <v-icon left>mdi-gift</v-icon>
-                                Награда: {{ nextGoal.reward }} очков
+                                {{ $t('reward') }}: {{ nextGoal.reward }} {{ $t('points') }}
                             </v-chip>
                         </div>
                     </v-card>
@@ -229,18 +229,18 @@ Vue.component('progress-page', {
         return {
             // Статистика
             stats: [
-                { title: 'Очков знаний', value: 0, icon: 'mdi-star', color: 'primary' },
-                { title: 'Дней подряд', value: 0, icon: 'mdi-fire', color: 'secondary' },
-                { title: 'Изучено слов', value: 0, icon: 'mdi-translate', color: 'orange darken-2' },
-                { title: 'Уроков завершено', value: 0, icon: 'mdi-book-check', color: 'green darken-2' }
+                { title: this.$t('knowledgePoints'), value: 0, icon: 'mdi-star', color: 'primary' },
+                { title: this.$t('streakDays'), value: 0, icon: 'mdi-fire', color: 'secondary' },
+                { title: this.$t('learnedWords'), value: 0, icon: 'mdi-translate', color: 'orange darken-2' },
+                { title: this.$t('completedLessons'), value: 0, icon: 'mdi-book-check', color: 'green darken-2' }
             ],
             
             // Достижения пользователя
             achievements: [
                 {
                     id: 1,
-                    title: 'Первый шаг',
-                    description: 'Завершите ваш первый урок',
+                    title: this.$t('achievementFirstStep'),
+                    description: this.$t('achievementFirstStepDesc'),
                     icon: 'mdi-school',
                     color: '#4A90E2',
                     points: 50,
@@ -249,8 +249,8 @@ Vue.component('progress-page', {
                 },
                 {
                     id: 2,
-                    title: 'Неделя обучения',
-                    description: 'Занимайтесь 7 дней подряд',
+                    title: this.$t('achievementWeek'),
+                    description: this.$t('achievementWeekDesc'),
                     icon: 'mdi-calendar-star',
                     color: '#FF5252',
                     points: 100,
@@ -259,8 +259,8 @@ Vue.component('progress-page', {
                 },
                 {
                     id: 3,
-                    title: 'Словарный запас',
-                    description: 'Выучите 50 слов',
+                    title: this.$t('achievementVocabulary'),
+                    description: this.$t('achievementVocabularyDesc'),
                     icon: 'mdi-notebook',
                     color: '#2196F3',
                     points: 150,
@@ -269,8 +269,8 @@ Vue.component('progress-page', {
                 },
                 {
                     id: 4,
-                    title: 'Полиглот',
-                    description: 'Изучите основы всех языков',
+                    title: this.$t('achievementPolyglot'),
+                    description: this.$t('achievementPolyglotDesc'),
                     icon: 'mdi-translate',
                     color: '#FF9800',
                     points: 200,
@@ -281,8 +281,8 @@ Vue.component('progress-page', {
             
             // Следующая цель
             nextGoal: {
-                title: 'Завершите первый урок',
-                description: 'Сделайте первые шаги в изучении языков',
+                title: this.$t('goalFirstLesson'),
+                description: this.$t('goalFirstLessonDesc'),
                 progress: 0,
                 reward: 50
             },
@@ -367,29 +367,29 @@ Vue.component('progress-page', {
             
             if (completedLessons === 0) {
                 this.nextGoal = {
-                    title: 'Завершите первый урок',
-                    description: 'Сделайте первые шаги в изучении языков',
+                    title: this.$t('goalFirstLesson'),
+                    description: this.$t('goalFirstLessonDesc'),
                     progress: 0,
                     reward: 50
                 };
             } else if (completedLessons < 5) {
                 this.nextGoal = {
-                    title: 'Завершите 5 уроков',
-                    description: 'Постройте прочный фундамент знаний',
+                    title: this.$t('goalFiveLessons'),
+                    description: this.$t('goalFiveLessonsDesc'),
                     progress: Math.min((completedLessons / 5) * 100, 100),
                     reward: 100
                 };
             } else if (completedLessons < 15) {
                 this.nextGoal = {
-                    title: 'Завершите 15 уроков',
-                    description: 'Станьте уверенным учеником',
+                    title: this.$t('goalFifteenLessons'),
+                    description: this.$t('goalFifteenLessonsDesc'),
                     progress: Math.min((completedLessons / 15) * 100, 100),
                     reward: 200
                 };
             } else {
                 this.nextGoal = {
-                    title: 'Завершите 30 уроков',
-                    description: 'Достигните продвинутого уровня',
+                    title: this.$t('goalThirtyLessons'),
+                    description: this.$t('goalThirtyLessonsDesc'),
                     progress: Math.min((completedLessons / 30) * 100, 100),
                     reward: 500
                 };

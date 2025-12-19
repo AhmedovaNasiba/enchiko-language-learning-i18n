@@ -2008,3 +2008,40 @@ body {
     }
 }
 /* ================= КОНЕЦ СТИЛЕЙ ДЛЯ ПРОФИЛЯ ================= */
+
+
+/* Стили для переключателя языка */
+.language-menu .v-list {
+    min-width: 160px;
+}
+
+.language-btn {
+    transition: transform 0.2s ease;
+}
+
+.language-btn:hover {
+    transform: scale(1.1);
+}
+
+.language-flag {
+    min-width: 36px !important;
+    justify-content: center;
+}
+
+.language-flag span {
+    font-size: 1.2rem;
+}
+
+/* Переключатель языка в сайдбаре */
+.sidebar-language {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sidebar-language .v-btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    min-width: auto;
+}

@@ -4,9 +4,9 @@ Vue.component('profile-page', {
         <v-container class="custom-container py-6">
             <!-- Заголовок -->
             <div class="mb-8">
-                <h1 class="display-1 font-weight-bold page-title primary--text">Мой профиль</h1>
+                <h1 class="display-1 font-weight-bold page-title primary--text">{{ $t('profile') }}</h1>
                 <p class="subtitle-1 grey--text text--darken-1">
-                    Управляйте своим аккаунтом и настройками
+                    {{ $t('manageAccountAndSettings') }}
                 </p>
             </div>
             
@@ -71,13 +71,13 @@ Vue.component('profile-page', {
                             <!-- Дата регистрации -->
                             <p class="caption grey--text profile-join-date">
                                 <v-icon small left>mdi-calendar</v-icon>
-                                Присоединился {{ formatDate(user.joinDate) }}
+                                {{ $t('joined') }} {{ formatDate(user.joinDate) }}
                             </p>
                         </div>
                         
                         <!-- О себе -->
                         <v-card-text v-if="user.bio" class="profile-bio">
-                            <h4 class="title mb-2">О себе</h4>
+                            <h4 class="title mb-2">{{ $t('userBio') }}</h4>
                             <p class="body-2">{{ user.bio }}</p>
                         </v-card-text>
                     </v-card>
@@ -86,7 +86,7 @@ Vue.component('profile-page', {
                     <v-card class="profile-stats-card">
                         <v-card-title class="headline stats-title">
                             <v-icon left>mdi-chart-bar</v-icon>
-                            Статистика
+                            {{ $t('statistics') }}
                         </v-card-title>
                         
                         <v-card-text class="stats-content">
@@ -96,7 +96,7 @@ Vue.component('profile-page', {
                                         <v-icon color="primary">mdi-star</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content>
-                                        <v-list-item-title class="stats-label">Очки знаний</v-list-item-title>
+                                        <v-list-item-title class="stats-label">{{ $t('knowledgePoints') }}</v-list-item-title>
                                         <v-list-item-subtitle class="stats-value">{{ user.points }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                 </v-list-item>
@@ -108,7 +108,7 @@ Vue.component('profile-page', {
                                         <v-icon color="secondary">mdi-fire</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content>
-                                        <v-list-item-title class="stats-label">Дней подряд</v-list-item-title>
+                                        <v-list-item-title class="stats-label">{{ $t('streakDays') }}</v-list-item-title>
                                         <v-list-item-subtitle class="stats-value">{{ user.streak }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                 </v-list-item>
@@ -120,7 +120,7 @@ Vue.component('profile-page', {
                                         <v-icon color="orange">mdi-translate</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content>
-                                        <v-list-item-title class="stats-label">Изучено слов</v-list-item-title>
+                                        <v-list-item-title class="stats-label">{{ $t('learnedWords') }}</v-list-item-title>
                                         <v-list-item-subtitle class="stats-value">{{ learnedWords }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                 </v-list-item>
@@ -135,7 +135,7 @@ Vue.component('profile-page', {
                     <v-card class="mb-6 profile-edit-card">
                         <v-card-title class="headline edit-title">
                             <v-icon left>mdi-account-edit</v-icon>
-                            Редактировать профиль
+                            {{ $t('editProfile') }}
                         </v-card-title>
                         
                         <v-card-text class="edit-form">
@@ -144,7 +144,7 @@ Vue.component('profile-page', {
                                     <v-col cols="12" md="6">
                                         <v-text-field
                                             v-model="form.name"
-                                            label="Имя"
+                                            :label="$t('userName')"
                                             :rules="nameRules"
                                             outlined
                                             required
@@ -156,7 +156,7 @@ Vue.component('profile-page', {
                                     <v-col cols="12" md="6">
                                         <v-text-field
                                             v-model="form.email"
-                                            label="Email"
+                                            :label="$t('userEmail')"
                                             :rules="emailRules"
                                             type="email"
                                             outlined
@@ -169,7 +169,7 @@ Vue.component('profile-page', {
                                     <v-col cols="12">
                                         <v-textarea
                                             v-model="form.bio"
-                                            label="О себе"
+                                            :label="$t('userBio')"
                                             rows="3"
                                             outlined
                                             counter="200"
@@ -182,7 +182,7 @@ Vue.component('profile-page', {
                                         <v-select
                                             v-model="form.level"
                                             :items="levels"
-                                            label="Ваш уровень"
+                                            :label="$t('userLevel')"
                                             outlined
                                             class="form-field"
                                             prepend-inner-icon="mdi-school"
@@ -201,7 +201,7 @@ Vue.component('profile-page', {
                                             x-large
                                         >
                                             <v-icon left>mdi-content-save</v-icon>
-                                            Сохранить изменения
+                                            {{ $t('saveChanges') }}
                                         </v-btn>
                                     </v-col>
                                 </v-row>
@@ -213,7 +213,7 @@ Vue.component('profile-page', {
                     <v-card class="mb-6 settings-card">
                         <v-card-title class="headline settings-title">
                             <v-icon left>mdi-cog</v-icon>
-                            Настройки приложения
+                            {{ $t('appSettings') }}
                         </v-card-title>
                         
                         <v-card-text class="settings-content">
@@ -223,8 +223,8 @@ Vue.component('profile-page', {
                                         <v-icon color="primary">mdi-bell</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content class="settings-text">
-                                        <v-list-item-title>Уведомления</v-list-item-title>
-                                        <v-list-item-subtitle>Получать уведомления о новых уроках</v-list-item-subtitle>
+                                        <v-list-item-title>{{ $t('notifications') }}</v-list-item-title>
+                                        <v-list-item-subtitle>{{ $t('notificationsDesc') }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-action class="settings-action">
                                         <v-switch
@@ -243,8 +243,8 @@ Vue.component('profile-page', {
                                         <v-icon color="primary">mdi-moon-waning-crescent</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content class="settings-text">
-                                        <v-list-item-title>Темная тема</v-list-item-title>
-                                        <v-list-item-subtitle>Использовать темную цветовую тему</v-list-item-subtitle>
+                                        <v-list-item-title>{{ $t('darkMode') }}</v-list-item-title>
+                                        <v-list-item-subtitle>{{ $t('darkModeDesc') }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-action class="settings-action">
                                         <v-switch
@@ -263,8 +263,8 @@ Vue.component('profile-page', {
                                         <v-icon color="primary">mdi-calendar-check</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content class="settings-text">
-                                        <v-list-item-title>Напоминания</v-list-item-title>
-                                        <v-list-item-subtitle>Ежедневные напоминания об уроках</v-list-item-subtitle>
+                                        <v-list-item-title>{{ $t('dailyReminder') }}</v-list-item-title>
+                                        <v-list-item-subtitle>{{ $t('dailyReminderDesc') }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-action class="settings-action">
                                         <v-switch
@@ -283,7 +283,7 @@ Vue.component('profile-page', {
                     <v-card class="account-card">
                         <v-card-title class="headline account-title">
                             <v-icon left>mdi-shield-account</v-icon>
-                            Управление аккаунтом
+                            {{ $t('accountManagement') }}
                         </v-card-title>
                         
                         <v-card-text class="account-content">
@@ -293,8 +293,8 @@ Vue.component('profile-page', {
                                         <v-icon color="orange">mdi-restart</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content class="account-text">
-                                        <v-list-item-title>Сбросить прогресс</v-list-item-title>
-                                        <v-list-item-subtitle>Начните изучение заново</v-list-item-subtitle>
+                                        <v-list-item-title>{{ $t('resetProgress') }}</v-list-item-title>
+                                        <v-list-item-subtitle>{{ $t('resetProgressDesc') }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-action class="account-action">
                                         <v-icon color="orange">mdi-chevron-right</v-icon>
@@ -308,8 +308,8 @@ Vue.component('profile-page', {
                                         <v-icon color="red">mdi-delete</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-content class="account-text">
-                                        <v-list-item-title>Удалить аккаунт</v-list-item-title>
-                                        <v-list-item-subtitle>Удалить все данные аккаунта</v-list-item-subtitle>
+                                        <v-list-item-title>{{ $t('deleteAccount') }}</v-list-item-title>
+                                        <v-list-item-subtitle>{{ $t('deleteAccountDesc') }}</v-list-item-subtitle>
                                     </v-list-item-content>
                                     <v-list-item-action class="account-action">
                                         <v-icon color="red">mdi-chevron-right</v-icon>
@@ -324,23 +324,22 @@ Vue.component('profile-page', {
             <!-- Диалог сброса прогресса -->
             <v-dialog v-model="showResetDialog" max-width="500" class="reset-dialog">
                 <v-card>
-                    <v-card-title class="headline dialog-title">Сбросить прогресс?</v-card-title>
+                    <v-card-title class="headline dialog-title">{{ $t('resetProgress') }}?</v-card-title>
                     
                     <v-card-text class="dialog-text">
-                        Вы уверены, что хотите сбросить весь прогресс?
-                        Это действие нельзя отменить. Вы потеряете:
+                        {{ $t('confirmReset') }}
                         <ul class="reset-list mt-3">
-                            <li>Все завершенные уроки</li>
-                            <li>Изученные слова</li>
-                            <li>Заработанные очки</li>
-                            <li>Текущий streak</li>
+                            <li>{{ $t('resetItem1') }}</li>
+                            <li>{{ $t('resetItem2') }}</li>
+                            <li>{{ $t('resetItem3') }}</li>
+                            <li>{{ $t('resetItem4') }}</li>
                         </ul>
                     </v-card-text>
                     
                     <v-card-actions class="dialog-actions">
                         <v-spacer></v-spacer>
-                        <v-btn text @click="showResetDialog = false" class="dialog-btn cancel-btn">Отмена</v-btn>
-                        <v-btn color="red" dark @click="resetProgress" class="dialog-btn confirm-btn">Сбросить</v-btn>
+                        <v-btn text @click="showResetDialog = false" class="dialog-btn cancel-btn">{{ $t('cancel') }}</v-btn>
+                        <v-btn color="red" dark @click="resetProgress" class="dialog-btn confirm-btn">{{ $t('reset') }}</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-dialog>
@@ -348,17 +347,16 @@ Vue.component('profile-page', {
             <!-- Диалог удаления аккаунта -->
             <v-dialog v-model="showDeleteDialog" max-width="500" class="delete-dialog">
                 <v-card>
-                    <v-card-title class="headline dialog-title">Удалить аккаунт?</v-card-title>
+                    <v-card-title class="headline dialog-title">{{ $t('deleteAccount') }}?</v-card-title>
                     
                     <v-card-text class="dialog-text">
-                        Это действие удалит все ваши данные без возможности восстановления.
-                        Вы уверены, что хотите продолжить?
+                        {{ $t('confirmDelete') }}
                     </v-card-text>
                     
                     <v-card-actions class="dialog-actions">
                         <v-spacer></v-spacer>
-                        <v-btn text @click="showDeleteDialog = false" class="dialog-btn cancel-btn">Отмена</v-btn>
-                        <v-btn color="red" dark @click="deleteAccount" class="dialog-btn confirm-btn">Удалить</v-btn>
+                        <v-btn text @click="showDeleteDialog = false" class="dialog-btn cancel-btn">{{ $t('cancel') }}</v-btn>
+                        <v-btn color="red" dark @click="deleteAccount" class="dialog-btn confirm-btn">{{ $t('delete') }}</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-dialog>
@@ -387,16 +385,21 @@ Vue.component('profile-page', {
                 dailyReminder: this.$store.state.user.settings?.dailyReminder || true
             },
             
-            levels: ['Новичок', 'Средний', 'Продвинутый', 'Эксперт'],
+            levels: [
+                this.$t('beginner'), 
+                this.$t('intermediate'), 
+                this.$t('advanced'), 
+                this.$t('expert')
+            ],
             
             nameRules: [
-                v => !!v || 'Имя обязательно',
-                v => (v && v.length >= 2) || 'Имя должно содержать минимум 2 символа'
+                v => !!v || this.$t('error.nameRequired'),
+                v => (v && v.length >= 2) || this.$t('error.nameMinLength')
             ],
             
             emailRules: [
-                v => !!v || 'Email обязателен',
-                v => /.+@.+\..+/.test(v) || 'Email должен быть действительным'
+                v => !!v || this.$t('error.emailRequired'),
+                v => /.+@.+\..+/.test(v) || this.$t('error.emailValid')
             ]
         };
     },
@@ -441,7 +444,7 @@ Vue.component('profile-page', {
         
         formatDate(dateString) {
             const date = new Date(dateString);
-            return date.toLocaleDateString('ru-RU', {
+            return date.toLocaleDateString(this.$i18n.locale === 'ru' ? 'ru-RU' : 'en-US', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
@@ -458,7 +461,7 @@ Vue.component('profile-page', {
                 if (file.size > 5 * 1024 * 1024) {
                      this.showNotification({
                         type: 'error',
-                        message: 'Файл слишком большой. Максимальный размер: 5MB',
+                        message: this.$t('error.fileTooLarge'),
                         icon: 'mdi-alert'
                     });
                     return;
@@ -467,7 +470,7 @@ Vue.component('profile-page', {
                 if (!file.type.startsWith('image/')) {
                     this.showNotification({
                         type: 'error',
-                        message: 'Пожалуйста, выберите изображение',
+                        message: this.$t('error.invalidImage'),
                         icon: 'mdi-alert'
                     });
                     return;
@@ -484,7 +487,7 @@ Vue.component('profile-page', {
                     
                     this.showNotification({
                         type: 'success',
-                        message: 'Фото профиля обновлено',
+                        message: this.$t('notification.avatarUpdated'),
                         icon: 'mdi-check'
                     });
                 };
@@ -504,7 +507,7 @@ Vue.component('profile-page', {
             
             this.showNotification({
                 type: 'info',
-                message: 'Фото профиля удалено',
+                message: this.$t('notification.avatarRemoved'),
                 icon: 'mdi-information'
             });
         },
@@ -529,7 +532,7 @@ Vue.component('profile-page', {
                     
                     this.showNotification({
                         type: 'success',
-                        message: 'Профиль успешно обновлен!',
+                        message: this.$t('notification.profileUpdated'),
                         icon: 'mdi-check-circle',
                         timeout: 3000
                     });
@@ -552,7 +555,7 @@ Vue.component('profile-page', {
             
             this.showNotification({
                 type: 'info',
-                message: 'Прогресс сброшен',
+                message: this.$t('progressReset'),
                 icon: 'mdi-restart'
             });
             
@@ -567,7 +570,7 @@ Vue.component('profile-page', {
             
             this.showNotification({
                 type: 'warning',
-                message: 'Аккаунт удален',
+                message: this.$t('accountDeleted'),
                 icon: 'mdi-delete'
             });
             

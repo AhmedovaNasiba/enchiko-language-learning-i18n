@@ -1,9 +1,17 @@
+// app.js - обновленный
 document.addEventListener('DOMContentLoaded', function() {
-    // Создаем корневой экземпляр Vue с Vuex
+    // Устанавливаем data-app для Vuetify
+    const appElement = document.getElementById('app');
+    if (appElement && !appElement.hasAttribute('data-app')) {
+        appElement.setAttribute('data-app', 'true');
+    }
+    
+    // Создаем корневой экземпляр Vue с Vuex и i18n
     const app = new Vue({
         el: '#app',
         store: store,
         router: router,
+        i18n: i18n,
         vuetify: new Vuetify({
             theme: {
                 themes: {
@@ -26,5 +34,4 @@ document.addEventListener('DOMContentLoaded', function() {
             this.$store.dispatch('saveState');
         }
     });
-    Vue.config.productionTip = false;
 });

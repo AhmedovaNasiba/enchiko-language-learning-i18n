@@ -1,16 +1,16 @@
 Vue.component('app-header', {
-
+    
     template: `
         <div>
             <!-- Верхняя панель -->
             <v-app-bar app color="primary" dark fixed class="header-bar" height="64">
                 <!-- Кнопка меню -->
-                <v-app-bar-nav-icon @click="toggleDrawer"></v-app-bar-nav-icon>
+                <v-app-bar-nav-icon @click="TOGGLE_DRAWER" class="header-menu-btn"></v-app-bar-nav-icon>
                 
                 <!-- Название сайта -->
                 <v-toolbar-title class="d-flex align-center site-title">
                     <div>
-                        <span class="font-weight-bold header-title">EnChiKo</span>
+                        <span class="font-weight-bold header-title">{{ $t('appName') }}</span>
                     </div>
                 </v-toolbar-title>
                 
@@ -25,7 +25,7 @@ Vue.component('app-header', {
                         class="nav-tab"
                     >
                         <v-icon left small class="nav-icon">{{ item.icon }}</v-icon>
-                        {{ item.title }}
+                        {{ $t(item.title) }}
                     </v-tab>
                 </v-tabs>
                 
@@ -40,6 +40,35 @@ Vue.component('app-header', {
                         <span class="points-value">{{ user.points }}</span>
                     </v-chip>
                 </div>
+                
+                <!-- Переключатель языка -->
+                <v-menu offset-y class="language-menu">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn icon v-bind="attrs" v-on="on" class="language-btn mr-2">
+                            <v-icon>mdi-translate</v-icon>
+                        </v-btn>
+                    </template>
+                    <v-list dense>
+                        <v-list-item @click="changeLanguage('ru')">
+                            <v-list-item-icon class="language-flag">
+                                <span>🇷🇺</span>
+                            </v-list-item-icon>
+                            <v-list-item-title>Русский</v-list-item-title>
+                            <v-list-item-action v-if="$i18n.locale === 'ru'">
+                                <v-icon color="primary" small>mdi-check</v-icon>
+                            </v-list-item-action>
+                        </v-list-item>
+                        <v-list-item @click="changeLanguage('en')">
+                            <v-list-item-icon class="language-flag">
+                                <span>🇬🇧</span>
+                            </v-list-item-icon>
+                            <v-list-item-title>English</v-list-item-title>
+                            <v-list-item-action v-if="$i18n.locale === 'en'">
+                                <v-icon color="primary" small>mdi-check</v-icon>
+                            </v-list-item-action>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
                 
                 <!-- Меню пользователя -->
                 <v-menu offset-y class="user-menu">
@@ -78,14 +107,14 @@ Vue.component('app-header', {
                             <v-list-item-icon class="dropdown-icon">
                                 <v-icon>mdi-account-cog</v-icon>
                             </v-list-item-icon>
-                            <v-list-item-title class="dropdown-text">Профиль</v-list-item-title>
+                            <v-list-item-title class="dropdown-text">{{ $t('profile') }}</v-list-item-title>
                         </v-list-item>
                         
                         <v-list-item @click="logout" class="dropdown-item logout-item">
                             <v-list-item-icon class="dropdown-icon">
                                 <v-icon>mdi-logout</v-icon>
                             </v-list-item-icon>
-                            <v-list-item-title class="dropdown-text">Выйти</v-list-item-title>
+                            <v-list-item-title class="dropdown-text">{{ $t('logout') }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>
@@ -95,7 +124,7 @@ Vue.component('app-header', {
             <v-navigation-drawer v-model="drawer" app temporary class="sidebar-menu">
                 <div class="sidebar-header">
                     <div class="sidebar-title">
-                        <div class="sidebar-main-title">EnChiKo</div>
+                        <div class="sidebar-main-title">{{ $t('appName') }}</div>
                     </div>
                 </div>
                 
@@ -107,8 +136,7 @@ Vue.component('app-header', {
                         v-for="item in menuItems"
                         :key="item.route"
                         link
-                        @click.stop="changePage(item.route)"
-                        @click.middle="changePage(item.route)"
+                        @click="changePage(item.route)"
                         :class="{ 'sidebar-item-active': currentRouteName === item.route }"
                         class="sidebar-item"
                     >
@@ -116,7 +144,7 @@ Vue.component('app-header', {
                             <v-icon>{{ item.icon }}</v-icon>
                         </v-list-item-icon>
                         <v-list-item-content>
-                            <v-list-item-title class="sidebar-text">{{ item.title }}</v-list-item-title>
+                            <v-list-item-title class="sidebar-text">{{ $t(item.title) }}</v-list-item-title>
                         </v-list-item-content>
                     </v-list-item>
                 </v-list>
@@ -138,9 +166,19 @@ Vue.component('app-header', {
                                 <div class="sidebar-user-name">{{ user.name }}</div>
                                 <div class="sidebar-user-points">
                                     <v-icon x-small class="mr-1">mdi-star</v-icon>
-                                    {{ user.points }} очков
+                                    {{ user.points }} {{ $t('knowledgePoints') }}
                                 </div>
                             </div>
+                        </div>
+                        
+                        <!-- Переключатель языка в сайдбаре -->
+                        <div class="sidebar-language mt-4">
+                            <v-btn small text @click="changeLanguage('ru')" :color="$i18n.locale === 'ru' ? 'primary' : ''">
+                                🇷🇺 Русский
+                            </v-btn>
+                            <v-btn small text @click="changeLanguage('en')" :color="$i18n.locale === 'en' ? 'primary' : ''">
+                                🇬🇧 English
+                            </v-btn>
                         </div>
                         
                         <!-- Дата -->
@@ -150,8 +188,6 @@ Vue.component('app-header', {
                     </div>
                 </template>
             </v-navigation-drawer>
-            
-            
         </div>
     `,
     
@@ -159,22 +195,21 @@ Vue.component('app-header', {
         return {
             activeTab: 0,
             menuItems: [
-                { title: 'Главная', icon: 'mdi-home', route: 'home' },
-                { title: 'Уроки', icon: 'mdi-book-open-variant', route: 'language-detail' },
-                { title: 'Словарь', icon: 'mdi-notebook', route: 'dictionary' },
-                { title: 'Упражнения', icon: 'mdi-puzzle', route: 'exercises' },
-                { title: 'Прогресс', icon: 'mdi-chart-line', route: 'progress' },
-                { title: 'Профиль', icon: 'mdi-account', route: 'profile' }
+                { title: 'home', icon: 'mdi-home', route: 'home' },
+                { title: 'lessons', icon: 'mdi-book-open-variant', route: 'language-detail' },
+                { title: 'dictionary', icon: 'mdi-notebook', route: 'dictionary' },
+                { title: 'exercises', icon: 'mdi-puzzle', route: 'exercises' },
+                { title: 'progress', icon: 'mdi-chart-line', route: 'progress' },
+                { title: 'profile', icon: 'mdi-account', route: 'profile' }
             ]
         };
     },
     
     computed: {
-        ...Vuex.mapState(['user', 'drawer', 'selectedLanguageId']),
-        ...Vuex.mapGetters(['totalProgress']),
-
+        ...Vuex.mapState(['user', 'selectedLanguageId']),
+        
         currentDate() {
-            return new Date().toLocaleDateString('ru-RU', {
+            return new Date().toLocaleDateString(this.$i18n.locale === 'ru' ? 'ru-RU' : 'en-US', {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',
@@ -186,15 +221,21 @@ Vue.component('app-header', {
             return this.$route.name;
         },
         
+        drawer: {
+            get() {
+                return this.$store.state.drawer;
+            },
+            set(value) {
+                if (value !== this.$store.state.drawer) {
+                    this.$store.commit('TOGGLE_DRAWER');
+                }
+            }
+        }
     },
 
     methods: {
         ...Vuex.mapMutations(['TOGGLE_DRAWER']),
         ...Vuex.mapActions(['logout', 'showNotification', 'selectLanguage']),
-
-        toggleDrawer() {
-            this.TOGGLE_DRAWER();
-        },
         
         changePage(page) {
             switch(page) {
@@ -236,7 +277,7 @@ Vue.component('app-header', {
         },
         
         logout() {
-            if (confirm('Вы уверены, что хотите выйти?')) {
+            if (confirm(this.$t('confirmLogout'))) {
                 this.$store.dispatch('logout');
                 this.$router.push('/');
             }
@@ -259,21 +300,27 @@ Vue.component('app-header', {
             return colors[index];
         },
         
-        getRoutePath(route) {
-            const routes = {
-                'home': '/',
-                'language-detail': '/language',
-                'dictionary': '/dictionary',
-                'exercises': '/exercises',
-                'progress': '/progress',
-                'profile': '/profile'
-            };
-            return routes[route] || '/';
+        changeLanguage(lang) {
+            this.$i18n.locale = lang;
+            localStorage.setItem('enChiKo_locale', lang);
+            
+            const message = lang === 'ru' 
+                ? 'Язык интерфейса изменен на русский' 
+                : 'Interface language changed to English';
+                
+            this.showNotification({
+                type: 'success',
+                message: message,
+                icon: 'mdi-translate'
+            });
+            
+            if (this.drawer) {
+                this.TOGGLE_DRAWER();
+            }
         }
     },
 
     watch: {
-
         '$route.name'(newPage) {
             this.updateActiveTab(newPage);
         }

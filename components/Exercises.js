@@ -4,20 +4,20 @@ Vue.component('exercises-page', {
         <v-container class="custom-container py-6">
             <!-- Заголовок -->
             <div class="mb-8">
-                <h1 class="display-1 font-weight-bold page-title primary--text">Упражнения</h1>
+                <h1 class="display-1 font-weight-bold page-title primary--text">{{ $t('exercises') }}</h1>
                 <p class="subtitle-1 grey--text text--darken-1">
-                    Практикуйте свои знания с помощью интерактивных упражнений
+                    {{ $t('exerciseDescription') }}
                 </p>
             </div>
             
             <v-card class="content-card">
                 <!-- Выбор типа упражнения и языка -->
                 <div v-if="!exerciseActive" class="exercise-setup">
-                    <h2 class="headline mb-6 section-title">Выберите упражнение</h2>
+                    <h2 class="headline mb-6 section-title">{{ $t('selectExerciseType') }}</h2>
                     
                     <!-- Выбор языка -->
                     <div class="mb-8">
-                        <h3 class="title mb-4">Язык</h3>
+                        <h3 class="title mb-4">{{ $t('language') }}</h3>
                         <v-row class="language-selection">
                             <v-col
                                 v-for="language in languages"
@@ -34,10 +34,10 @@ Vue.component('exercises-page', {
                                         <v-avatar size="60" :color="language.color" dark class="mb-3">
                                             <v-icon>{{ language.icon }}</v-icon>
                                         </v-avatar>
-                                        <h4 class="title mb-2">{{ language.name }}</h4>
-                                        <div class="caption mb-3">{{ language.description }}</div>
+                                        <h4 class="title mb-2">{{ $t(language.id) }}</h4>
+                                        <div class="caption mb-3">{{ $t('languageDescription.' + language.id) }}</div>
                                         <v-chip small :color="language.color" dark>
-                                            Прогресс: {{ getLanguageProgress(language.id) }}%
+                                            {{ $t('progress') }}: {{ getLanguageProgress(language.id) }}%
                                         </v-chip>
                                     </div>
                                 </v-card>
@@ -47,7 +47,7 @@ Vue.component('exercises-page', {
                     
                     <!-- Выбор типа упражнения -->
                     <div class="mb-8">
-                        <h3 class="title mb-4">Тип упражнения</h3>
+                        <h3 class="title mb-4">{{ $t('exerciseType') }}</h3>
                         <v-row class="exercise-type-selection">
                             <v-col
                                 v-for="type in exerciseTypes"
@@ -64,10 +64,10 @@ Vue.component('exercises-page', {
                                     <v-avatar size="70" :color="type.color" class="mb-4">
                                         <v-icon size="36" dark>{{ type.icon }}</v-icon>
                                     </v-avatar>
-                                    <h4 class="title mb-2">{{ type.title }}</h4>
-                                    <p class="body-2 mb-3">{{ type.description }}</p>
+                                    <h4 class="title mb-2">{{ $t(type.id) }}</h4>
+                                    <p class="body-2 mb-3">{{ $t(type.id + 'Description') }}</p>
                                     <v-chip small :color="type.color" dark>
-                                        {{ type.points }} очков
+                                        {{ type.points }} {{ $t('points') }}
                                     </v-chip>
                                 </v-card>
                             </v-col>
@@ -85,11 +85,11 @@ Vue.component('exercises-page', {
                             :loading="loading"
                         >
                             <v-icon left>mdi-play</v-icon>
-                            Начать упражнение
+                            {{ $t('startExercise') }}
                         </v-btn>
                         
                         <p v-if="!selectedLanguageId || !selectedExerciseType" class="caption mt-4 text-red">
-                            * Пожалуйста, выберите язык и тип упражнения
+                            * {{ $t('error.selectExercise') }}
                         </p>
                     </div>
                 </div>
@@ -102,18 +102,18 @@ Vue.component('exercises-page', {
                             <h2 class="headline mb-2">{{ getSelectedLanguageName() }} - {{ getSelectedExerciseTypeName() }}</h2>
                             <div class="d-flex align-center">
                                 <v-chip color="primary" dark class="mr-3">
-                                    Вопрос {{ currentQuestionIndex + 1 }}/{{ currentExercises.length }}
+                                    {{ $t('question') }} {{ currentQuestionIndex + 1 }}/{{ currentExercises.length }}
                                 </v-chip>
                                 <v-chip color="green" dark>
                                     <v-icon small left>mdi-star</v-icon>
-                                    {{ score }} очков
+                                    {{ score }} {{ $t('points') }}
                                 </v-chip>
                             </div>
                         </div>
                         
                         <v-btn text color="primary" @click="finishExercise" class="finish-btn">
                             <v-icon left>mdi-close</v-icon>
-                            Завершить
+                            {{ $t('finish') }}
                         </v-btn>
                     </div>
                     
@@ -148,7 +148,7 @@ Vue.component('exercises-page', {
                                 <div class="answer-input">
                                     <v-text-field
                                         v-model="userTranslation"
-                                        label="Введите ваш ответ"
+                                        :label="$t('yourAnswer')"
                                         outlined
                                         clearable
                                         :disabled="answerChecked"
@@ -170,7 +170,7 @@ Vue.component('exercises-page', {
                                         large
                                     >
                                         <v-icon left>mdi-check</v-icon>
-                                        Проверить ответ
+                                        {{ $t('checkAnswer') }}
                                     </v-btn>
                                     
                                     <v-btn
@@ -181,7 +181,7 @@ Vue.component('exercises-page', {
                                         :disabled="answerChecked"
                                     >
                                         <v-icon left small>mdi-help-circle</v-icon>
-                                        Подсказка
+                                        {{ $t('hint') }}
                                     </v-btn>
                                 </div>
                                 
@@ -192,7 +192,7 @@ Vue.component('exercises-page', {
                                     class="btn-lesson next-btn"
                                     large
                                 >
-                                    Следующий вопрос
+                                    {{ $t('next') }}
                                     <v-icon right>mdi-arrow-right</v-icon>
                                 </v-btn>
                             </div>
@@ -211,11 +211,11 @@ Vue.component('exercises-page', {
                                             </v-icon>
                                             <div>
                                                 <h4 class="title mb-1">
-                                                    {{ isAnswerCorrect ? 'Правильно!' : 'Неправильно' }}
+                                                    {{ isAnswerCorrect ? $t('correctAnswer') : $t('incorrectAnswer') }}
                                                 </h4>
                                                 <p class="mb-0">{{ resultMessage }}</p>
                                                 <div v-if="!isAnswerCorrect && correctAnswer" class="mt-2">
-                                                    Правильный ответ: <strong>{{ correctAnswer }}</strong>
+                                                    {{ $t('correctAnswer') }}: <strong>{{ correctAnswer }}</strong>
                                                 </div>
                                             </div>
                                         </div>
@@ -227,7 +227,7 @@ Vue.component('exercises-page', {
                                             <div class="d-flex align-start">
                                                 <v-icon color="primary" class="mr-3">mdi-lightbulb-on</v-icon>
                                                 <div>
-                                                    <h5 class="subtitle-1 mb-2">Объяснение</h5>
+                                                    <h5 class="subtitle-1 mb-2">{{ $t('explanation') }}</h5>
                                                     <p class="body-2 mb-0">{{ currentExercise.explanation }}</p>
                                                 </div>
                                             </div>
@@ -243,7 +243,7 @@ Vue.component('exercises-page', {
                         <v-card class="pa-8 text-center results-card">
                             <v-icon size="80" color="green" class="mb-4 trophy-icon">mdi-trophy</v-icon>
                             
-                            <h2 class="display-1 mb-4 results-title">Упражнение завершено!</h2>
+                            <h2 class="display-1 mb-4 results-title">{{ $t('exerciseCompleted') }}</h2>
                             
                             <div class="mb-6">
                                 <v-progress-circular
@@ -255,7 +255,7 @@ Vue.component('exercises-page', {
                                 >
                                     <div class="text-center">
                                         <div class="headline">{{ Math.round((correctAnswers / currentExercises.length) * 100) }}%</div>
-                                        <div class="caption">точность</div>
+                                        <div class="caption">{{ $t('accuracy') }}</div>
                                     </div>
                                 </v-progress-circular>
                             </div>
@@ -263,15 +263,15 @@ Vue.component('exercises-page', {
                             <div class="stats-grid mb-6">
                                 <div class="stat-item">
                                     <div class="stat-value display-1 font-weight-bold">{{ score }}</div>
-                                    <div class="stat-label">Очков заработано</div>
+                                    <div class="stat-label">{{ $t('pointsEarned') }}</div>
                                 </div>
                                 <div class="stat-item">
                                     <div class="stat-value display-1 font-weight-bold">{{ correctAnswers }}/{{ currentExercises.length }}</div>
-                                    <div class="stat-label">Правильных ответов</div>
+                                    <div class="stat-label">{{ $t('correctAnswers') }}</div>
                                 </div>
                                 <div class="stat-item">
                                     <div class="stat-value display-1 font-weight-bold">{{ Math.round((correctAnswers / currentExercises.length) * 100) }}%</div>
-                                    <div class="stat-label">Точность</div>
+                                    <div class="stat-label">{{ $t('accuracy') }}</div>
                                 </div>
                             </div>
                             
@@ -279,7 +279,7 @@ Vue.component('exercises-page', {
                                 <v-alert type="success" class="points-alert">
                                     <div class="d-flex align-center justify-center">
                                         <v-icon class="mr-3">mdi-star</v-icon>
-                                        <span class="title">Вы заработали {{ score }} очков!</span>
+                                        <span class="title">{{ $t('youEarned', { points: score }) }}</span>
                                     </div>
                                 </v-alert>
                             </div>
@@ -291,7 +291,7 @@ Vue.component('exercises-page', {
                                     class="btn-lesson restart-btn mr-4"
                                 >
                                     <v-icon left>mdi-restart</v-icon>
-                                    Повторить упражнение
+                                    {{ $t('restartExercise') }}
                                 </v-btn>
                                 
                                 <v-btn
@@ -301,7 +301,7 @@ Vue.component('exercises-page', {
                                     outlined
                                 >
                                     <v-icon left>mdi-home</v-icon>
-                                    Вернуться к выбору
+                                    {{ $t('backToSelection') }}
                                 </v-btn>
                             </div>
                         </v-card>
@@ -392,19 +392,19 @@ Vue.component('exercises-page', {
         
         getSelectedLanguageName() {
             const language = this.languages.find(lang => lang.id === this.selectedLanguageId);
-            return language ? language.name : '';
+            return language ? $t(language.id) : '';
         },
         
         getSelectedExerciseTypeName() {
             const type = this.exerciseTypes.find(t => t.id === this.selectedExerciseType);
-            return type ? type.title : '';
+            return type ? $t(type.id) : '';
         },
         
         startExercise() {
             if (!this.selectedLanguageId || !this.selectedExerciseType) {
                 this.showNotification({
                     type: 'error',
-                    message: 'Пожалуйста, выберите язык и тип упражнения',
+                    message: $t('error.selectExercise'),
                     icon: 'mdi-alert'
                 });
                 return;
@@ -418,7 +418,7 @@ Vue.component('exercises-page', {
                 if (this.currentExercises.length === 0) {
                     this.showNotification({
                         type: 'info',
-                        message: 'Для этого языка пока нет упражнений',
+                        message: $t('noExercisesForLanguage'),
                         icon: 'mdi-information'
                     });
                     this.loading = false;
@@ -437,7 +437,7 @@ Vue.component('exercises-page', {
                 
                 this.showNotification({
                     type: 'success',
-                    message: 'Упражнение начато! Удачи!',
+                    message: $t('exerciseStarted'),
                     icon: 'mdi-flag-checkered'
                 });
             }, 500);
@@ -473,9 +473,9 @@ Vue.component('exercises-page', {
                 const points = this.currentExercise.type === 'multiple-choice' ? 10 : 15;
                 this.score += points;
                 
-                this.resultMessage = `Правильно! +${points} очков`;
+                this.resultMessage = $t('correctPoints', { points: points });
             } else {
-                this.resultMessage = 'Неправильно. Попробуйте еще раз в следующем вопросе.';
+                this.resultMessage = $t('incorrectTryAgain');
             }
         },
         
@@ -498,14 +498,14 @@ Vue.component('exercises-page', {
             if (this.currentExercise.explanation) {
                 this.showNotification({
                     type: 'info',
-                    message: 'Подсказка: ' + this.currentExercise.explanation,
+                    message: $t('hint') + ': ' + this.currentExercise.explanation,
                     icon: 'mdi-lightbulb-on',
                     timeout: 5000
                 });
             } else {
                 this.showNotification({
                     type: 'info',
-                    message: 'Подсказка: Прочитайте внимательно вопрос и варианты ответов',
+                    message: $t('readCarefully'),
                     icon: 'mdi-lightbulb-on'
                 });
             }
@@ -517,7 +517,7 @@ Vue.component('exercises-page', {
                 
                 this.showNotification({
                     type: 'success',
-                    message: `Упражнение завершено! Вы заработали ${this.score} очков`,
+                    message: $t('exerciseCompletedPoints', { points: this.score }),
                     icon: 'mdi-trophy'
                 });
             }

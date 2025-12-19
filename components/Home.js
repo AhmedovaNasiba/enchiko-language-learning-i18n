@@ -5,10 +5,10 @@ Vue.component('home-page', {
                 <!-- Заголовок страницы -->
                 <v-col cols="12">
                     <h1 class="display-1 font-weight-bold page-title primary--text">
-                        Выберите язык для изучения
+                        {{ $t('selectLanguage') }}
                     </h1>
                     <p class="subtitle-1 grey--text text--darken-1 mb-6">
-                        Изучайте языки с помощью интерактивных уроков, упражнений и словаря
+                        {{ $t('welcome') }}
                     </p>
                 </v-col>
             </v-row>
@@ -39,8 +39,8 @@ Vue.component('home-page', {
                             
                             <!-- Информация о языке -->
                             <v-col class="pa-0 pl-4">
-                                <h3 class="headline mb-1">{{ language.name }}</h3>
-                                <p class="mb-0">{{ language.description }}</p>
+                                <h3 class="headline mb-1">{{ $t(language.id) }}</h3>
+                                <p class="mb-0">{{ $t('languageDescription.' + language.id) }}</p>
                             </v-col>
                         </v-row>
                         
@@ -55,8 +55,8 @@ Vue.component('home-page', {
                         
                         <!-- Статистика прогресса -->
                         <div class="d-flex justify-space-between mt-2">
-                            <span>Прогресс: {{ getProgress(language) }}%</span>
-                            <span>{{ language.completedLessons }}/{{ language.lessons }} уроков</span>
+                            <span>{{ $t('progress') }}: {{ getProgress(language) }}%</span>
+                            <span>{{ language.completedLessons }}/{{ language.totalLessons }} {{ $t('lessons') }}</span>
                         </div>
                     </v-card>
                 </v-col>
@@ -65,14 +65,14 @@ Vue.component('home-page', {
             <!-- Статистика пользователя -->
             <v-row class="mt-8">
                 <v-col cols="12">
-                    <h2 class="headline mb-4">Ваша статистика</h2>
+                    <h2 class="headline mb-4">{{ $t('yourStats') }}</h2>
                     <v-row>
                         <!-- Карточка очков знаний -->
                         <v-col cols="12" sm="6" md="3">
                             <v-card class="stats-card" color="blue lighten-5">
                                 <v-card-text class="text-center">
                                     <div class="display-1 font-weight-bold primary--text">{{ user.points }}</div>
-                                    <div class="subtitle-1">Очков знаний</div>
+                                    <div class="subtitle-1">{{ $t('knowledgePoints') }}</div>
                                 </v-card-text>
                             </v-card>
                         </v-col>
@@ -82,7 +82,7 @@ Vue.component('home-page', {
                             <v-card class="stats-card" color="green lighten-5">
                                 <v-card-text class="text-center">
                                     <div class="display-1 font-weight-bold green--text">{{ totalLessons }}</div>
-                                    <div class="subtitle-1">Завершено уроков</div>
+                                    <div class="subtitle-1">{{ $t('completedLessons') }}</div>
                                 </v-card-text>
                             </v-card>
                         </v-col>
@@ -92,7 +92,7 @@ Vue.component('home-page', {
                             <v-card class="stats-card" color="orange lighten-5">
                                 <v-card-text class="text-center">
                                     <div class="display-1 font-weight-bold orange--text">{{ learnedWords }}</div>
-                                    <div class="subtitle-1">Изучено слов</div>
+                                    <div class="subtitle-1">{{ $t('learnedWords') }}</div>
                                 </v-card-text>
                             </v-card>
                         </v-col>
@@ -102,7 +102,7 @@ Vue.component('home-page', {
                             <v-card class="stats-card" color="purple lighten-5">
                                 <v-card-text class="text-center">
                                     <div class="display-1 font-weight-bold purple--text">{{ user.streak }}</div>
-                                    <div class="subtitle-1">Дней подряд</div>
+                                    <div class="subtitle-1">{{ $t('streakDays') }}</div>
                                 </v-card-text>
                             </v-card>
                         </v-col>
@@ -112,7 +112,6 @@ Vue.component('home-page', {
         </v-container>
     `,
     
-    // Вычисляемые свойства
     computed: {
         ...Vuex.mapState(['languages', 'user']),
         ...Vuex.mapGetters(['learnedWords']),
@@ -124,12 +123,11 @@ Vue.component('home-page', {
         }
     },
     
-    // Методы компонента
     methods: {
         ...Vuex.mapActions(['selectLanguage']),
         
         getProgress(language) {
-            return Math.round((language.completedLessons / language.lessons) * 100);
+            return Math.round((language.completedLessons / language.totalLessons) * 100);
         }
     }
 });

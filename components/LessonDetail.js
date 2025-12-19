@@ -10,17 +10,17 @@ Vue.component('lesson-detail', {
             <div class="d-flex justify-space-between align-center mb-6">
                 <v-btn text @click="$emit('back')" class="back-btn" color="primary">
                     <v-icon left>mdi-arrow-left</v-icon>
-                    Назад к урокам
+                    {{ $t('back') }}
                 </v-btn>
                 
                 <div class="text-right">
                     <v-chip color="primary" dark class="mr-2">
                         <v-icon small left>mdi-star</v-icon>
-                        {{ user.points }} очков
+                        {{ user.points }} {{ $t('knowledgePoints') }}
                     </v-chip>
                     <v-chip :color="lesson.completed ? 'green' : 'orange'" dark>
                         <v-icon small left>{{ lesson.completed ? 'mdi-check' : 'mdi-progress-clock' }}</v-icon>
-                        {{ lesson.completed ? 'Завершено' : 'В процессе' }}
+                        {{ lesson.completed ? $t('lessonCompleted') : $t('inProgress') }}
                     </v-chip>
                 </div>
             </div>
@@ -29,9 +29,9 @@ Vue.component('lesson-detail', {
             <div class="mb-8 lesson-header">
                 <div class="d-flex align-center mb-3">
                     <v-chip color="primary" dark class="mr-3">
-                        Урок {{ lesson.order || 0 }}
+                        {{ $t('lesson') }} {{ lesson.order || 0 }}
                     </v-chip>
-                    <span class="caption">{{ lesson.duration || 0 }} мин • {{ lesson.difficulty || 'Начинающий' }}</span>
+                    <span class="caption">{{ lesson.duration || 0 }} {{ $t('minutes') }} • {{ $t(lesson.difficulty?.toLowerCase()) || $t('beginner') }}</span>
                 </div>
                 
                 <h1 class="display-1 font-weight-bold lesson-main-title">{{ lesson.title }}</h1>
@@ -45,13 +45,13 @@ Vue.component('lesson-detail', {
                     <v-card class="lesson-content pa-6 mb-6">
                         <!-- Введение -->
                         <div v-if="lesson.content?.introduction" class="mb-8">
-                            <h3 class="headline mb-4 section-title">Введение</h3>
+                            <h3 class="headline mb-4 section-title">{{ $t('introduction') }}</h3>
                             <div class="text-content">{{ lesson.content.introduction }}</div>
                         </div>
                         
                         <!-- Правила -->
                         <div v-if="lesson.content?.rules && lesson.content.rules.length > 0" class="mb-8">
-                            <h3 class="headline mb-4 section-title">Правила</h3>
+                            <h3 class="headline mb-4 section-title">{{ $t('rules') }}</h3>
                             <div v-for="(rule, index) in lesson.content.rules" :key="index" class="rule-card mb-5">
                                 <div class="rule-title">
                                     <v-icon small>mdi-rule</v-icon>
@@ -61,7 +61,7 @@ Vue.component('lesson-detail', {
                                 
                                 <!-- Примеры правил -->
                                 <div v-if="rule.examples && rule.examples.length > 0" class="mt-4">
-                                    <div class="body-2 font-weight-bold mb-3">Примеры:</div>
+                                    <div class="body-2 font-weight-bold mb-3">{{ $t('examples') }}:</div>
                                     <div v-for="(example, exIndex) in rule.examples" :key="exIndex" class="example-card mb-3">
                                         <div class="example-original">{{ example.original }}</div>
                                         <div class="example-translation">{{ example.translation }}</div>
@@ -72,15 +72,15 @@ Vue.component('lesson-detail', {
                         
                         <!-- Словарь -->
                         <div v-if="lesson.content?.vocabulary && lesson.content.vocabulary.length > 0" class="mb-8">
-                            <h3 class="headline mb-4 section-title">Новые слова</h3>
+                            <h3 class="headline mb-4 section-title">{{ $t('vocabulary') }}</h3>
                             <v-simple-table>
                                 <template v-slot:default>
                                     <thead>
                                         <tr>
-                                            <th class="text-left">Слово</th>
-                                            <th class="text-left">Транскрипция</th>
-                                            <th class="text-left">Перевод</th>
-                                            <th class="text-left">Категория</th>
+                                            <th class="text-left">{{ $t('word') }}</th>
+                                            <th class="text-left">{{ $t('transcription') }}</th>
+                                            <th class="text-left">{{ $t('translation') }}</th>
+                                            <th class="text-left">{{ $t('category') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -97,7 +97,7 @@ Vue.component('lesson-detail', {
                         
                         <!-- Упражнения -->
                         <div v-if="lesson.content?.exercises && lesson.content.exercises.length > 0" class="mb-8">
-                            <h3 class="headline mb-4 section-title">Практика</h3>
+                            <h3 class="headline mb-4 section-title">{{ $t('practice') }}</h3>
                             <div v-for="(exercise, index) in lesson.content.exercises" :key="index" class="mb-6">
                                 <v-card class="pa-6 exercise-container">
                                     <div class="subtitle-1 font-weight-bold mb-4 question-text">{{ exercise.question }}</div>
@@ -120,7 +120,7 @@ Vue.component('lesson-detail', {
                                     <div v-else-if="exercise.type === 'translation'" class="mt-4">
                                         <v-text-field
                                             v-model="translationAnswers[index]"
-                                            label="Введите перевод"
+                                            :label="$t('yourAnswer')"
                                             outlined
                                             :disabled="exerciseResults[index] !== undefined"
                                             class="translation-input"
@@ -138,7 +138,7 @@ Vue.component('lesson-detail', {
                                             large
                                         >
                                             <v-icon left>mdi-check</v-icon>
-                                            Проверить ответ
+                                            {{ $t('checkAnswer') }}
                                         </v-btn>
                                     </div>
                                     
@@ -156,13 +156,13 @@ Vue.component('lesson-detail', {
                                                 </v-icon>
                                                 <div>
                                                     <h4 class="title mb-1">
-                                                        {{ exerciseResults[index] ? 'Правильно!' : 'Неправильно' }}
+                                                        {{ exerciseResults[index] ? $t('correctAnswer') : $t('incorrectAnswer') }}
                                                     </h4>
                                                     <p class="mb-0">
-                                                        {{ exerciseResults[index] ? 'Отличная работа!' : 'Попробуйте еще раз' }}
+                                                        {{ exerciseResults[index] ? $t('excellentWork') : $t('tryAgain') }}
                                                     </p>
                                                     <div v-if="!exerciseResults[index] && getCorrectAnswer(exercise)" class="mt-2">
-                                                        Правильный ответ: <strong>{{ getCorrectAnswer(exercise) }}</strong>
+                                                        {{ $t('correctAnswer') }}: <strong>{{ getCorrectAnswer(exercise) }}</strong>
                                                     </div>
                                                 </div>
                                             </div>
@@ -178,10 +178,9 @@ Vue.component('lesson-detail', {
                                 <div class="d-flex align-center">
                                     <v-icon color="blue" class="mr-3">mdi-information</v-icon>
                                     <div>
-                                        <h4 class="title blue--text mb-2">Совет по изучению</h4>
+                                        <h4 class="title blue--text mb-2">{{ $t('studyTip') }}</h4>
                                         <p class="mb-0">
-                                            Повторяйте новые слова несколько раз в день. 
-                                            Попробуйте составить свои примеры с изученными словами.
+                                            {{ $t('studyAdvice') }}
                                         </p>
                                     </div>
                                 </div>
@@ -205,9 +204,9 @@ Vue.component('lesson-detail', {
                             </v-progress-circular>
                         </div>
                         
-                        <h3 class="title mb-3">Прогресс урока</h3>
+                        <h3 class="title mb-3">{{ $t('lessonProgress') }}</h3>
                         <p class="body-2 mb-5">
-                            Изучено {{ completedSections }}/{{ totalSections }} разделов
+                            {{ $t('sectionsCompleted', { completed: completedSections, total: totalSections }) }}
                         </p>
                         
                         <!-- ЯРКАЯ КРАСНАЯ КНОПКА завершения урока -->
@@ -220,7 +219,7 @@ Vue.component('lesson-detail', {
                             class="btn-lesson complete-btn"
                         >
                             <v-icon left>{{ lesson.completed ? 'mdi-check' : 'mdi-check-circle' }}</v-icon>
-                            {{ lesson.completed ? 'Урок завершен' : 'Завершить урок' }}
+                            {{ lesson.completed ? $t('lessonCompleted') : $t('finish') }}
                         </v-btn>
                     </v-card>
                     
@@ -228,7 +227,7 @@ Vue.component('lesson-detail', {
                     <v-card class="mb-6">
                         <v-card-title class="headline">
                             <v-icon left>mdi-format-list-bulleted</v-icon>
-                            Содержание
+                            {{ $t('contents') }}
                         </v-card-title>
                         
                         <v-card-text>
@@ -250,7 +249,7 @@ Vue.component('lesson-detail', {
                                     
                                     <v-list-item-content>
                                         <v-list-item-title class="body-2">
-                                            {{ section.title }}
+                                            {{ $t(section.title) }}
                                         </v-list-item-title>
                                     </v-list-item-content>
                                 </v-list-item>
@@ -262,7 +261,7 @@ Vue.component('lesson-detail', {
                     <v-card v-if="nextLesson" color="green lighten-5">
                         <v-card-title class="headline green--text">
                             <v-icon left color="green">mdi-arrow-right</v-icon>
-                            Следующий урок
+                            {{ $t('nextLesson') }}
                         </v-card-title>
                         
                         <v-card-text>
@@ -276,7 +275,7 @@ Vue.component('lesson-detail', {
                                 @click="startNextLesson"
                                 class="next-lesson-btn"
                             >
-                                Начать следующий урок
+                                {{ $t('startNextLesson') }}
                             </v-btn>
                         </v-card-text>
                     </v-card>
@@ -292,10 +291,10 @@ Vue.component('lesson-detail', {
             exerciseResults: {},
             completedSections: [],
             lessonSections: [
-                { id: 'introduction', title: 'Введение', completed: false },
-                { id: 'rules', title: 'Правила', completed: false },
-                { id: 'vocabulary', title: 'Словарь', completed: false },
-                { id: 'exercises', title: 'Упражнения', completed: false }
+                { id: 'introduction', title: 'introduction', completed: false },
+                { id: 'rules', title: 'rules', completed: false },
+                { id: 'vocabulary', title: 'vocabulary', completed: false },
+                { id: 'exercises', title: 'practice', completed: false }
             ]
         };
     },
@@ -340,22 +339,26 @@ Vue.component('lesson-detail', {
             
             if (exercise.type === 'multiple-choice') {
                 const selectedIndex = this.selectedAnswers[index];
-                isCorrect = exercise.options[selectedIndex]?.correct === true;
+                isCorrect = selected ? selected.correct : false;
+                
+                const correct = exercise.options.find(opt => opt.correct);
+                this.correctAnswer = correct ? correct.text : '';
+                
             } else if (exercise.type === 'translation') {
                 const userAnswer = this.translationAnswers[index].trim().toLowerCase();
                 const correctAnswer = exercise.correctAnswer.toLowerCase();
-                isCorrect = userAnswer === correctAnswer;
+                
+                this.isAnswerCorrect = userAnswer === correctAnswer;
+                this.correctAnswer = exercise.correctAnswer;
             }
             
-            this.exerciseResults[index] = isCorrect;
-            
-            if (isCorrect) {
+            if (this.isAnswerCorrect) {
                 this.markSectionComplete('exercises');
             }
             
             this.showNotification({
                 type: isCorrect ? 'success' : 'error',
-                message: isCorrect ? 'Правильно!' : 'Неправильно, попробуйте еще раз',
+                message: isCorrect ? $t('correct') : $t('incorrect'),
                 icon: isCorrect ? 'mdi-check' : 'mdi-close'
             });
         },
@@ -397,13 +400,13 @@ Vue.component('lesson-detail', {
                 
                 this.showNotification({
                     type: 'success',
-                    message: 'Поздравляем! Вы завершили урок!',
+                    message: $t('notification.lessonCompleted', { points: points }),
                     icon: 'mdi-trophy'
                 });
             } else {
                 this.showNotification({
                     type: 'warning',
-                    message: 'Завершите все разделы урока',
+                    message: $t('error.completeSections'),
                     icon: 'mdi-alert'
                 });
             }

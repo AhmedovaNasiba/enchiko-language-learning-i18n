@@ -5,9 +5,9 @@ Vue.component('dictionary-page', {
             <v-row>
                 <!-- Заголовок страницы -->
                 <v-col cols="12">
-                    <h1 class="display-1 font-weight-bold page-title primary--text">Словарь</h1>
+                    <h1 class="display-1 font-weight-bold page-title primary--text">{{ $t('dictionary') }}</h1>
                     <p class="subtitle-1 grey--text text--darken-1 mb-6">
-                        Изученные слова по всем языкам
+                        {{ $t('dictionaryDescription') }}
                     </p>
                 </v-col>
             </v-row>
@@ -20,7 +20,7 @@ Vue.component('dictionary-page', {
                         <v-tabs v-model="activeTab" grow color="primary">
                             <v-tab v-for="language in languages" :key="language.id">
                                 <v-icon left>{{ language.icon }}</v-icon>
-                                {{ language.name }}
+                                {{ $t(language.id) }}
                             </v-tab>
                         </v-tabs>
                         
@@ -33,7 +33,7 @@ Vue.component('dictionary-page', {
                                     <v-text-field
                                         v-model="searchQuery"
                                         prepend-inner-icon="mdi-magnify"
-                                        label="Поиск слова"
+                                        :label="$t('searchWord')"
                                         clearable
                                         class="mb-4"
                                         @input="filterWords"
@@ -62,10 +62,10 @@ Vue.component('dictionary-page', {
                                                 
                                                 <!-- Перевод и пример -->
                                                 <div class="mb-4">
-                                                    <p class="body-1 font-weight-bold">Перевод:</p>
+                                                    <p class="body-1 font-weight-bold">{{ $t('translation') }}:</p>
                                                     <p class="body-2">{{ word.translation }}</p>
                                                     
-                                                    <p class="body-1 font-weight-bold mt-3">Пример:</p>
+                                                    <p class="body-1 font-weight-bold mt-3">{{ $t('example') }}:</p>
                                                     <p class="body-2 font-italic">"{{ word.example }}"</p>
                                                 </div>
                                                 
@@ -76,7 +76,7 @@ Vue.component('dictionary-page', {
                                                     </v-chip>
                                                     
                                                     <v-chip small :color="word.learned ? 'green' : 'orange'" dark>
-                                                        {{ word.learned ? 'Изучено' : 'Изучается' }}
+                                                        {{ word.learned ? $t('learned') : $t('learning') }}
                                                     </v-chip>
                                                 </div>
                                             </v-card>
@@ -89,7 +89,7 @@ Vue.component('dictionary-page', {
                                         type="info"
                                         class="mt-4"
                                     >
-                                        Слова не найдены. Попробуйте другой поисковый запрос.
+                                        {{ $t('noWordsFound') }}
                                     </v-alert>
                                 </v-card>
                             </v-tab-item>
@@ -100,7 +100,6 @@ Vue.component('dictionary-page', {
         </v-container>
     `,
     
-    // Данные компонента
     data() {
         return {
             activeTab: 0,          // Активная вкладка
@@ -110,7 +109,6 @@ Vue.component('dictionary-page', {
         };
     },
     
-    // Вычисляемые свойства
     computed: {
         ...Vuex.mapState(['languages']),
         
@@ -128,21 +126,21 @@ Vue.component('dictionary-page', {
         generateWords() {
             const words = {
                 chinese: [
-                    { id: 1, word: '你好', transcription: 'nǐ hǎo', translation: 'привет', example: '你好，我是学生。', partOfSpeech: 'приветствие', learned: true },
-                    { id: 2, word: '谢谢', transcription: 'xiè xiè', translation: 'спасибо', example: '谢谢你的帮助。', partOfSpeech: 'благодарность', learned: true },
-                    { id: 3, word: '爱', transcription: 'ài', translation: 'любовь', example: '我爱你。', partOfSpeech: 'существительное', learned: true },
-                    { id: 4, word: '学习', transcription: 'xué xí', translation: 'учить', example: '我学习中文。', partOfSpeech: 'глагол', learned: false }
+                    { id: 1, word: '你好', transcription: 'nǐ hǎo', translation: $t('hello'), example: '你好，我是学生。', partOfSpeech: $t('greeting'), learned: true },
+                    { id: 2, word: '谢谢', transcription: 'xiè xiè', translation: $t('thankYou'), example: '谢谢你的帮助。', partOfSpeech: $t('gratitude'), learned: true },
+                    { id: 3, word: '爱', transcription: 'ài', translation: $t('love'), example: '我爱你。', partOfSpeech: $t('noun'), learned: true },
+                    { id: 4, word: '学习', transcription: 'xué xí', translation: $t('study'), example: '我学习中文。', partOfSpeech: $t('verb'), learned: false }
                 ],
                 english: [
-                    { id: 1, word: 'Hello', transcription: 'heˈləʊ', translation: 'привет', example: 'Hello, how are you?', partOfSpeech: 'приветствие', learned: true },
-                    { id: 2, word: 'Thank you', transcription: 'θæŋk juː', translation: 'спасибо', example: 'Thank you for your help.', partOfSpeech: 'благодарность', learned: true },
-                    { id: 3, word: 'Love', transcription: 'lʌv', translation: 'любовь', example: 'I love learning languages.', partOfSpeech: 'существительное', learned: true },
-                    { id: 4, word: 'To learn', transcription: 'tuː lɜːn', translation: 'учить', example: 'I learn English every day.', partOfSpeech: 'глагол', learned: false }
+                    { id: 1, word: 'Hello', transcription: 'heˈləʊ', translation: $t('hello'), example: 'Hello, how are you?', partOfSpeech: $t('greeting'), learned: true },
+                    { id: 2, word: 'Thank you', transcription: 'θæŋk juː', translation: $t('thankYou'), example: 'Thank you for your help.', partOfSpeech: $t('gratitude'), learned: true },
+                    { id: 3, word: 'Love', transcription: 'lʌv', translation: $t('love'), example: 'I love learning languages.', partOfSpeech: $t('noun'), learned: true },
+                    { id: 4, word: 'To learn', transcription: 'tuː lɜːn', translation: $t('learn'), example: 'I learn English every day.', partOfSpeech: $t('verb'), learned: false }
                 ],
                 korean: [
-                    { id: 1, word: '안녕하세요', transcription: 'annyeonghaseyo', translation: 'здравствуйте', example: '안녕하세요, 저는 학생입니다.', partOfSpeech: 'приветствие', learned: true },
-                    { id: 2, word: '감사합니다', transcription: 'gamsahamnida', translation: 'спасибо', example: '감사합니다, 도와 주셔서.', partOfSpeech: 'благодарность', learned: true },
-                    { id: 3, word: '사랑', transcription: 'sarang', translation: 'любовь', example: '사랑해요.', partOfSpeech: 'существительное', learned: false }
+                    { id: 1, word: '안녕하세요', transcription: 'annyeonghaseyo', translation: $t('hello'), example: '안녕하세요, 저는 학생입니다.', partOfSpeech: $t('greeting'), learned: true },
+                    { id: 2, word: '감사합니다', transcription: 'gamsahamnida', translation: $t('thankYou'), example: '감사합니다, 도와 주셔서.', partOfSpeech: $t('gratitude'), learned: true },
+                    { id: 3, word: '사랑', transcription: 'sarang', translation: $t('love'), example: '사랑해요.', partOfSpeech: $t('noun'), learned: false }
                 ]
             };
             
@@ -175,25 +173,24 @@ Vue.component('dictionary-page', {
             
             this.$store.dispatch('showNotification', {
                 type: word.learned ? 'success' : 'info',
-                message: `Слово "${word.word}" ${word.learned ? 'изучено' : 'отмечено как изучаемое'}`,
+                message: $t('wordStatusChanged', { word: word.word, status: word.learned ? $t('learned') : $t('learning') }),
                 icon: 'mdi-check'
             });
         },
         
         getPartOfSpeechColor(part) {
             const colors = {
-                'существительное': 'blue',
-                'глагол': 'green',
-                'прилагательное': 'orange',
-                'приветствие': 'purple',
-                'благодарность': 'teal'
+                'noun': 'blue',
+                'verb': 'green',
+                'adjective': 'orange',
+                'greeting': 'purple',
+                'gratitude': 'teal'
             };
             
             return colors[part] || 'grey';
         }
     },
     
-    // Наблюдатели
     watch: {
         activeTab() {
             this.filterWords();
@@ -204,7 +201,6 @@ Vue.component('dictionary-page', {
         }
     },
     
-    // Хук при создании компонента
     created() {
         this.loadWords();
     }
